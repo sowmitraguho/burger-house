@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy New Year My Love ❤️</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: 'Poppins', sans-serif;
+        background: radial-gradient(circle at top, #0d1b2a, #1b263b);
+        color: #fff;
+        text-align: center;
+        overflow-x: hidden; /* allow vertical scroll */
+      }
+      .hidden {
+        display: none;
+      }
+
+      button {
+        background: #ff4f81;
+        border: none;
+        padding: 15px 30px;
+        border-radius: 25px;
+        color: white;
+        font-size: 1.2em;
+        cursor: pointer;
+        margin-top: 150px;
+        box-shadow: 0 0 15px #ff4f81;
+        transition: 0.3s;
+      }
+      button:hover {
+        background: #ff6b9b;
+        transform: scale(1.05);
+      }
+
+      .cake {
+        font-size: 5em;
+        margin-top: 100px;
+        animation: bounce 1s ease-in-out infinite alternate;
+      }
+      @keyframes bounce {
+        from {
+          transform: translateY(0);
+        }
+        to {
+          transform: translateY(-20px);
+        }
+      }
+
+      canvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+      }
+
+      .message {
+        font-size: 1.3em;
+        width: 85%;
+        margin: 80px auto;
+        line-height: 1.8;
+        animation: fadeIn 3s ease forwards;
+        opacity: 0;
+        padding-bottom: 100px;
+      }
+      @keyframes fadeIn {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .heart {
+        position: fixed;
+        font-size: 20px;
+        animation: fall 5s linear infinite;
+        color: #ff6b81;
+        opacity: 0.8;
+        z-index: 100;
+      }
+      @keyframes fall {
+        0% {
+          transform: translateY(-10vh) rotate(0deg);
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(100vh) rotate(720deg);
+          opacity: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Step 1 -->
+    <div id="step1">
+      <button onclick="showCake()">Click here, my love ❤️</button>
+    </div>
+
+    <!-- Step 2 -->
+    <div id="step2" class="hidden">
+      <div class="cake">🎂</div>
+      <button onclick="showFireworks()">Make a wish 🎉</button>
+    </div>
+
+    <!-- Step 3 -->
+    <canvas id="fireworks" class="hidden"></canvas>
+    <div id="step3" class="hidden">
+      <button id="surpriseBtn" onclick="showMessage()">
+        Ready for your surprise? 💞
+      </button>
+    </div>
+
+    <!-- Step 4 -->
+    <div id="message" class="hidden message">
+      <h1>🎆 Happy New Year, My Love ❤️</h1>
+      <p>
+        You are my heart, my happiness, and my forever.<br />
+        Every year with you feels like a dream come true.<br />
+        Here’s to another year filled with love, laughter, and magic. 💫<br /><br />
+        I love you more than words can ever say. 💖<br /><br />
+        Idk how can I tell you how much I love you 💖. I may switch your mood
+        off always but trust me idk how I manage to even do it. But it is never
+        intentional.<br /><br />
+        I really wanna marry you and tbh in this year I felt the most love than
+        I ever did. Yes we both did mistakes — I did more obviously 😅. But come
+        on, people make mistakes, no relationship is perfect. It’s about how the
+        person reacts to the mistake, right?<br /><br />
+        I do mistakes, I oath to never do it again and I make up for it. The
+        previous year was pretty good — we both enjoyed with each other, a lot
+        of good times.<br /><br />
+        I hope next year you’ll still be mine, with your JEALOUSY AND
+        POSSESSIVENESS 💜. I love those — like in the start when you were madly
+        in love with me... those cute angers, jealousies, etc. Don’t be too
+        mature — at least not with me 😉.<br /><br />
+        You are still that little cute girl in my eyes, no matter how much you
+        age or how mature you get. Let your feelings — love, jealousy,
+        possessiveness, horniness, care — all come out in front of me. Just let
+        that mad-in-love-with-me girl roam free 🤭.<br /><br />
+        I love you, sweetheart 💜
+      </p>
+    </div>
+
+    <script>
+      // --- Continuous heart rain ---
+      function startHeartRain() {
+        const colors = ['#ff4f81', '#ff6b81', '#ff8ba7', '#ffb6c1'];
+        const heart = document.createElement('div');
+        heart.classList.add('heart');
+        heart.innerHTML = '💖';
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.animationDuration = 3 + Math.random() * 5 + 's';
+        heart.style.fontSize = 15 + Math.random() * 20 + 'px';
+        heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 6000);
+      }
+      setInterval(startHeartRain, 200); // hearts always fall
+
+      // --- Step controls ---
+      function showCake() {
+        document.getElementById('step1').classList.add('hidden');
+        document.getElementById('step2').classList.remove('hidden');
+      }
+
+      function showFireworks() {
+        document.getElementById('step2').classList.add('hidden');
+        document.getElementById('fireworks').classList.remove('hidden');
+        startFireworks(() => {
+          document.getElementById('fireworks').classList.add('hidden');
+          document.getElementById('step3').classList.remove('hidden');
+        });
+      }
+
+      function showMessage() {
+        document.getElementById('step3').classList.add('hidden');
+        document.getElementById('message').classList.remove('hidden');
+      }
+
+      // --- Fireworks Animation ---
+      function startFireworks(onComplete) {
+        const canvas = document.getElementById('fireworks');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        const particles = [];
+
+        for (let i = 0; i < 100; i++) {
+          particles.push({
+            x: canvas.width / 2,
+            y: canvas.height / 2,
+            color: `hsl(${Math.random() * 360},100%,60%)`,
+            radius: Math.random() * 3 + 2,
+            angle: Math.random() * Math.PI * 2,
+            speed: Math.random() * 5 + 2,
+          });
+        }
+
+        let frame = 0;
+        function animate() {
+          ctx.fillStyle = 'rgba(0,0,0,0.2)';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          particles.forEach((p) => {
+            p.x += Math.cos(p.angle) * p.speed;
+            p.y += Math.sin(p.angle) * p.speed;
+            p.radius *= 0.97;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+            ctx.fillStyle = p.color;
+            ctx.fill();
+          });
+          frame++;
+          if (frame < 150) {
+            requestAnimationFrame(animate);
+          } else {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            onComplete();
+          }
+        }
+        animate();
+      }
+    </script>
+  </body>
+</html>
